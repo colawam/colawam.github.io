@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CoLa-WAM: Learning Compact Task-Aware Latents for Real-Time World Action Models</title>
+  <meta name="description" content="CoLa-WAM learns compact visual representations for real-time robot control. Explore bimanual robot videos, attention maps, and results on LIBERO and LIBERO-Plus.">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/GoogleSans-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="bulma.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="site.js"></script>
+</head>
+<body id="home">
+  <a href="#abstract" class="skip">Skip to abstract</a>
+  <header class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-1 publication-title"><span>CoLa-WAM:</span> Learning Compact <span>Task-Aware</span> Latents for <span>Real-Time</span> World Action Models</h1>
+            <div class="publication-authors" role="group" aria-label="Authors">
+              <div class="author-row">
+                <span class="author">Zhinan Yu<sup>*,1</sup>,</span>
+                <span class="author">Yuhang Huang<sup>1</sup>,</span>
+                <span class="author">Yijie Tang<sup>1</sup>,</span>
+                <span class="author">Xuan Lv<sup>1</sup>,</span>
+                <span class="author">Zhiyuan Yu<sup>4</sup>,</span>
+                <span class="author">Junyan Xu<sup>1</sup>,</span>
+                <span class="author">Zheng Qin<sup>3</sup></span>
+              </div>
+              <div class="author-row">
+                <span class="author">Jiazhao Zhang<sup>2</sup>,</span>
+                <span class="author">Yongjun Wang<sup>1</sup>,</span>
+                <span class="author">Renjiao Yi<sup>1</sup>,</span>
+                <span class="author">Chenyang Zhu<sup>1</sup>,</span>
+                <span class="author">Ruizhen Hu<sup>5</sup>,</span>
+                <span class="author">Kai Xu<sup>6,†</sup></span>
+              </div>
+            </div>
+            <div class="publication-affiliations" role="group" aria-label="Affiliations">
+              <div class="affiliation-row">
+                <span><sup>1</sup> National University of Defense Technology</span>
+                <span><sup>2</sup> CFCS, Peking University</span>
+              </div>
+              <div class="affiliation-row">
+                <span><sup>3</sup> Defense Innovation Institute, Academy of Military Sciences</span>
+              </div>
+              <div class="affiliation-row">
+                <span><sup>4</sup> Wuhan University</span>
+                <span><sup>5</sup> Shenzhen University</span>
+                <span><sup>6</sup> Institute of AI for Industries, Chinese Academy of Sciences</span>
+              </div>
+            </div>
+            <nav aria-label="Project links" class="column publication-links">
+              <a class="button is-rounded" href="#videos">
+                <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm5 4v8l7-4Z"/></svg></span>
+                <span>Robot Videos</span>
+              </a>
+              <a class="button is-rounded" href="#results">
+                <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 13h4v8H3zm7-10h4v18h-4zm7 5h4v13h-4z"/></svg></span>
+                <span>Results</span>
+              </a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="overview" class="hero teaser" aria-label="Overview">
+      <div class="container is-max-desktop">
+        <div class="hero-body">
+          <div id="summary" role="region" aria-label="Summary Video">
+            <video width="1620" height="1080" controls muted playsinline preload="metadata" poster="assets/overview.webp"
+                   src="assets/overview.mp4" aria-label="Summary Video — G2 experiments with synchronized front, head and wrist views">
+              <a href="assets/overview.mp4">Open the full demonstration</a>
+            </video>
+            <div class="chapters" role="group" aria-label="Jump to a task in the summary video" hidden>
+              <button type="button" data-time="2.500">
+                <span class="chapter-still"><img src="assets/clips/stack-05.webp" alt=""></span>
+                <span class="chapter-name">Stacking <span>bowls</span></span>
+                <span class="chapter-meta"><time datetime="PT2.5S">0:02</time><span class="chapter-track" aria-hidden="true"></span></span>
+              </button>
+              <button type="button" data-time="93.533">
+                <span class="chapter-still"><img src="assets/clips/pour-05.webp" alt=""></span>
+                <span class="chapter-name">Pouring <span>water</span></span>
+                <span class="chapter-meta"><time datetime="PT93.533S">1:33</time><span class="chapter-track" aria-hidden="true"></span></span>
+              </button>
+              <button type="button" data-time="177.567">
+                <span class="chapter-still"><img src="assets/clips/clear-07.webp" alt=""></span>
+                <span class="chapter-name">Clearing <span>the table</span></span>
+                <span class="chapter-meta"><time datetime="PT177.567S">2:57</time><span class="chapter-track" aria-hidden="true"></span></span>
+              </button>
+            </div>
+          </div>
+          <p><strong>CoLa-WAM</strong> uses the task instruction and the robot’s state to decide which visual details to keep. With a head camera and two wrist cameras, a single policy controls both arms of the G2 to stack bowls, pour water and clear a table.</p>
+          <a class="art" href="assets/figures/views.png" data-title="The three camera inputs">
+            <img src="assets/figures/views.png" width="1800" height="429" alt="The head camera shows the tabletop, while the two wrist cameras show the grippers and the red bowl.">
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="abstract" class="hero is-light is-small">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered has-text-centered">
+          <div class="column is-four-fifths">
+            <h2 class="title is-3">Abstract</h2>
+            <div class="content has-text-justified">
+              <p>World action models (WAMs) improve robotic action generation by jointly modeling future observations and actions, enabling policies to anticipate the consequences of their actions and act more robustly. Pixel-space WAMs, however, incur high inference latency by synthesizing future frames, hindering real-time control. Recent latent-space WAMs avoid pixel-level synthesis by predicting in the feature space of pretrained visual foundation models, but their dense scene representations retain task-irrelevant information and remain costly to process because of their large token counts.</p>
+              <p>To address these limitations, we present <b>CoLa-WAM</b>, which learns a compact latent space that preserves task-aware information for future prediction and action generation. CoLa-WAM extracts object-centric features with DINOv3 and geometric features with Depth Anything 3, then uses language- and state-conditioned attention to aggregate them into compact latents. Historical features are also fused into the current latents to capture temporal dependencies across observations. A Mixture-of-Transformers jointly predicts future latents and action chunks from these compact latents.</p>
+              <p>With one denoising step, the compiled base model generates about <b>60 action chunks per second</b> on a single RTX 4090 D, without post-training distillation or quantization. CoLa-WAM-B achieves 98.8% success on LIBERO and 87.4% on LIBERO-Plus. On a bimanual robot, CoLa-WAM outperforms both π<sub>0.5</sub> and Fast-WAM on all three tasks we evaluated.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="method" class="section">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3">Pipeline</h2>
+        <a class="art" data-title="CoLa-WAM pipeline" href="assets/figures/model.png">
+          <img src="assets/figures/model.png" width="2600" height="1129" loading="lazy" alt="DINOv3 and Depth Anything 3 encode multiple views. Spatial attention, grid pooling and temporal fusion feed a Mixture-of-Transformers with object, geometry and action branches.">
+        </a>
+        <div class="content has-text-justified">
+          <p>To pour water, the robot needs to track the bottle’s tilt and the position of the bowl. Two frozen encoders provide complementary cues. DINOv3 identifies objects and Depth Anything 3 captures their geometry. The instruction and robot state guide attention toward relevant patches, while a coarse grid preserves the layout of the scene.</p>
+          <p>In the two-camera setup, CoLa-WAM combines three frames from each view and compresses <strong>2,712 visual tokens into 128</strong>, a 21.2× reduction. During training, a Mixture-of-Transformers learns to predict both future visual features and actions. At inference, the action expert reuses the visual features to generate 16 actions at a time.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="visual">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3">Visual Results</h2>
+        <h3 class="title is-4" id="simulation">Simulated Environment</h3>
+        <div class="content">
+          <p>Where does the model look as the robot moves an object? In these LIBERO-Plus examples, attention shifts from the object to its destination after the grasp.</p>
+        </div>
+        <div class="switches" hidden>
+          <div role="group" class="choice" aria-label="Choose an object">
+            <button data-example="pudding" aria-pressed="true">Pudding</button>
+            <button data-example="bottle" aria-pressed="false">Wine bottle</button>
+          </div>
+          <div role="group" class="choice" aria-label="Choose a stage">
+            <button data-phase="0" aria-pressed="true">Before grasp</button>
+            <button data-phase="1" aria-pressed="false">In transit</button>
+          </div>
+        </div>
+        <figure>
+          <div class="triptych">
+            <a class="art" href="assets/figures/pudding-obs_0.webp" data-title="Observation"><img width="896" height="896" loading="lazy" src="assets/figures/pudding-obs_0.webp" alt="Pudding on the table next to a basket"><span>Observation</span></a>
+            <a class="art" href="assets/figures/pudding-clean_0_sem.webp" data-title="DINOv3 attention"><img width="896" height="896" loading="lazy" src="assets/figures/pudding-clean_0_sem.webp" alt="DINOv3 attention on the chocolate pudding"><span>DINOv3</span></a>
+            <a class="art" href="assets/figures/pudding-clean_0_geo.webp" data-title="Depth Anything 3 attention"><img width="896" height="896" loading="lazy" src="assets/figures/pudding-clean_0_geo.webp" alt="Depth Anything 3 attention on the chocolate pudding"><span>Depth Anything 3</span></a>
+          </div>
+          <figcaption>
+            <div class="legend">Low <i aria-hidden="true"></i> High <span>Attention is normalized within each map.</span></div>
+            <p id="attention-caption" aria-live="polite">At frame 34, both streams concentrate on the chocolate pudding.</p>
+          </figcaption>
+        </figure>
+
+        <figure id="plus-attention">
+          <a class="art" href="assets/figures/plus-attention.png" data-title="Action-token attention across seven LIBERO-Plus perturbations">
+            <img width="2450" height="2069" loading="lazy" src="assets/figures/plus-attention.png"
+                 alt="Placing the center black bowl on the plate. DINOv3 and DA3 attention maps compare changes in camera pose, robot initialization, language, lighting, background, sensor noise and layout.">
+          </a>
+          <figcaption><strong>Action-token attention across seven LIBERO-Plus perturbations.</strong> Each column shows one successful rollout, with approach at the top and transport at the bottom. Warmer colors indicate higher attention within each map.</figcaption>
+        </figure>
+
+        <h3 class="title is-4" id="real-robot">Real Scene</h3>
+        <a class="art" href="assets/figures/g2-third_person.png" data-title="Six successful G2 trials">
+          <img width="2150" height="1381" loading="lazy" src="assets/figures/g2-third_person.png" alt="Two sequences per task, read from left to right. The G2 stacks three bowls, moves a bowl before pouring water, and puts objects into a basket.">
+        </a>
+        <div id="videos">
+          <div class="content">
+            <p>Each row follows one successful trial from left to right. Choose a task to browse <strong>21 successful trials</strong> at their original speed. The <a href="#robot">real-world results</a> include all 60 trials per method.</p>
+          </div>
+          <div id="tasks" role="group" aria-label="Real-world demonstrations">
+            <article class="task" data-task="Stacking bowls">
+              <a class="take" href="assets/clips/stack-01.mp4" aria-label="Play stacking bowls, 7 trials">
+                <img alt="" src="assets/preview/stack.webp">
+                <span class="task-caption"><strong>Stacking bowls</strong><span>7 trials</span></span>
+                <span class="task-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4a1 1 0 0 1 1.5-.87l14 8a1 1 0 0 1 0 1.74l-14 8A1 1 0 0 1 6 20Z"/></svg></span>
+              </a>
+              <p class="instruction">“Stack all the bowls from the tabletop on the plate.”</p>
+              <div class="trial-options">
+                <a href="assets/clips/stack-01.mp4" class="trial-thumb" aria-label="Stacking bowls, trial 1, 27.5 seconds">
+                  <img loading="lazy" src="assets/clips/stack-01.webp" alt=""><span>0:27</span>
+                </a>
+                <a href="assets/clips/stack-02.mp4" class="trial-thumb" aria-label="Stacking bowls, trial 2, 29.3 seconds">
+                  <img loading="lazy" src="assets/clips/stack-02.webp" alt=""><span>0:29</span>
+                </a>
+                <a href="assets/clips/stack-03.mp4" class="trial-thumb" aria-label="Stacking bowls, trial 3, 27.0 seconds">
+                  <img loading="lazy" src="assets/clips/stack-03.webp" alt=""><span>0:27</span>
+                </a>
+                <a href="assets/clips/stack-04.mp4" class="trial-thumb" aria-label="Stacking bowls, trial 4, 27.0 seconds">
+                  <img loading="lazy" src="assets/clips/stack-04.webp" alt=""><span>0:27</span>
+                </a>
+                <a href="assets/clips/stack-05.mp4" class="trial-thumb" aria-label="Stacking bowls, trial 5, 27.5 seconds">
+                  <img loading="lazy" src="assets/clips/stack-05.webp" alt=""><span>0:28</span>
+                </a>
+                <a href="assets/clips/stack-06.mp4" class="trial-thumb" aria-label="Stacking bowls, trial 6, 26.8 seconds">
+                  <img loading="lazy" src="assets/clips/stack-06.webp" alt=""><span>0:27</span>
+                </a>
+                <a href="assets/clips/stack-07.mp4" class="trial-thumb" aria-label="Stacking bowls, trial 7, 27.4 seconds">
+                  <img loading="lazy" src="assets/clips/stack-07.webp" alt=""><span>0:27</span>
+                </a>
+              </div>
+            </article>
+            <article class="task" data-task="Pouring water">
+              <a class="take" href="assets/clips/pour-01.mp4" aria-label="Play pouring water, 5 trials">
+                <img alt="" src="assets/preview/pour.webp">
+                <span class="task-caption"><strong>Pouring water</strong><span>5 trials</span></span>
+                <span class="task-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4a1 1 0 0 1 1.5-.87l14 8a1 1 0 0 1 0 1.74l-14 8A1 1 0 0 1 6 20Z"/></svg></span>
+              </a>
+              <p class="instruction">“Place the bowl on the plate, then pour the water from the bottle into the bowl.”</p>
+              <div class="trial-options">
+                <a href="assets/clips/pour-01.mp4" class="trial-thumb" aria-label="Pouring water, trial 1, 29.3 seconds">
+                  <img loading="lazy" src="assets/clips/pour-01.webp" alt=""><span>0:29</span>
+                </a>
+                <a href="assets/clips/pour-02.mp4" class="trial-thumb" aria-label="Pouring water, trial 2, 27.6 seconds">
+                  <img loading="lazy" src="assets/clips/pour-02.webp" alt=""><span>0:28</span>
+                </a>
+                <a href="assets/clips/pour-03.mp4" class="trial-thumb" aria-label="Pouring water, trial 3, 27.5 seconds">
+                  <img loading="lazy" src="assets/clips/pour-03.webp" alt=""><span>0:28</span>
+                </a>
+                <a href="assets/clips/pour-04.mp4" class="trial-thumb" aria-label="Pouring water, trial 4, 30.0 seconds">
+                  <img loading="lazy" src="assets/clips/pour-04.webp" alt=""><span>0:30</span>
+                </a>
+                <a href="assets/clips/pour-05.mp4" class="trial-thumb" aria-label="Pouring water, trial 5, 26.5 seconds">
+                  <img loading="lazy" src="assets/clips/pour-05.webp" alt=""><span>0:26</span>
+                </a>
+              </div>
+            </article>
+            <article class="task" data-task="Clearing the table">
+              <a class="take" href="assets/clips/clear-01.mp4" aria-label="Play clearing the table, 9 trials">
+                <img alt="" src="assets/preview/clear.webp">
+                <span class="task-caption"><strong>Clearing the table</strong><span>9 trials</span></span>
+                <span class="task-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4a1 1 0 0 1 1.5-.87l14 8a1 1 0 0 1 0 1.74l-14 8A1 1 0 0 1 6 20Z"/></svg></span>
+              </a>
+              <p class="instruction">“Put all the items on the table into the basket.”</p>
+              <div class="trial-options">
+                <a href="assets/clips/clear-01.mp4" class="trial-thumb" aria-label="Clearing the table, trial 1, 35.6 seconds">
+                  <img loading="lazy" src="assets/clips/clear-01.webp" alt=""><span>0:36</span>
+                </a>
+                <a href="assets/clips/clear-02.mp4" class="trial-thumb" aria-label="Clearing the table, trial 2, 43.1 seconds">
+                  <img loading="lazy" src="assets/clips/clear-02.webp" alt=""><span>0:43</span>
+                </a>
+                <a href="assets/clips/clear-03.mp4" class="trial-thumb" aria-label="Clearing the table, trial 3, 33.1 seconds">
+                  <img loading="lazy" src="assets/clips/clear-03.webp" alt=""><span>0:33</span>
+                </a>
+                <a href="assets/clips/clear-04.mp4" class="trial-thumb" aria-label="Clearing the table, trial 4, 44.4 seconds">
+                  <img loading="lazy" src="assets/clips/clear-04.webp" alt=""><span>0:44</span>
+                </a>
+                <a href="assets/clips/clear-05.mp4" class="trial-thumb" aria-label="Clearing the table, trial 5, 45.0 seconds">
+                  <img loading="lazy" src="assets/clips/clear-05.webp" alt=""><span>0:45</span>
+                </a>
+                <a href="assets/clips/clear-06.mp4" class="trial-thumb" aria-label="Clearing the table, trial 6, 29.3 seconds">
+                  <img loading="lazy" src="assets/clips/clear-06.webp" alt=""><span>0:29</span>
+                </a>
+                <a href="assets/clips/clear-07.mp4" class="trial-thumb" aria-label="Clearing the table, trial 7, 35.9 seconds">
+                  <img loading="lazy" src="assets/clips/clear-07.webp" alt=""><span>0:36</span>
+                </a>
+                <a href="assets/clips/clear-08.mp4" class="trial-thumb" aria-label="Clearing the table, trial 8, 28.7 seconds">
+                  <img loading="lazy" src="assets/clips/clear-08.webp" alt=""><span>0:29</span>
+                </a>
+                <a href="assets/clips/clear-09.mp4" class="trial-thumb" aria-label="Clearing the table, trial 9, 27.7 seconds">
+                  <img loading="lazy" src="assets/clips/clear-09.webp" alt=""><span>0:28</span>
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="results">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3">Quantitative Results</h2>
+        <h3 class="title is-4">Simulation Results</h3>
+        <div class="choice benchmarks" role="group" aria-label="Choose a benchmark" hidden>
+          <button data-benchmark="plus" aria-controls="plus" aria-pressed="true">LIBERO-Plus</button>
+          <button data-benchmark="libero" aria-controls="libero" aria-pressed="false">LIBERO</button>
+        </div>
+        <div id="plus" class="benchmark">
+          <p>On LIBERO-Plus, CoLa-WAM-B achieves <strong>87.4% success</strong> over 10,030 variants, with one trial per variant. The lowest success rate occurs when the robot’s initial state changes (61.9%).</p>
+          <div class="table-container" tabindex="0" role="region" aria-label="LIBERO-Plus success rates">
+            <table class="table plus" aria-label="LIBERO-Plus success rates">
+              <thead><tr><th scope="col">Method</th><th scope="col">Params<br>(B)</th><th scope="col">Latency<br>(ms)</th><th scope="col">Camera</th><th scope="col">Robot init.</th><th scope="col">Language</th><th scope="col">Lighting</th><th scope="col">Background</th><th scope="col">Noise</th><th scope="col">Layout</th><th scope="col">Avg.</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">π<sub>0</sub></th><td>3.5</td><td>220</td><td>13.8</td><td>6.0</td><td>58.8</td><td>85.0</td><td>81.4</td><td>79.0</td><td>68.9</td><td>53.6</td></tr>
+                <tr><th scope="row">VLA-Adapter</th><td>0.5</td><td>33†</td><td>36.2</td><td>37.9</td><td>74.6</td><td>70.6</td><td>76.1</td><td>58.0</td><td>69.7</td><td>60.4</td></tr>
+                <tr><th scope="row">OpenVLA-OFT</th><td>7</td><td>99†</td><td>56.4</td><td>31.9</td><td>79.5</td><td>88.7</td><td>93.3</td><td>75.8</td><td>74.2</td><td>69.6</td></tr>
+                <tr><th scope="row">StarVLA</th><td>—</td><td>—</td><td>52.5</td><td>49.8</td><td>88.5</td><td>95.7</td><td>95.7</td><td>73.0</td><td>76.9</td><td>74.1</td></tr>
+                <tr><th scope="row">RoVLA</th><td>2</td><td>—</td><td>58.4</td><td>36.3</td><td>92.9</td><td>95.6</td><td>95.0</td><td>80.9</td><td>73.0</td><td>76.0</td></tr>
+                <tr><th scope="row">ResVLA</th><td>2</td><td>62†</td><td>49.8</td><td>59.9</td><td>88.5</td><td>90.5</td><td>94.9</td><td>76.8</td><td>79.0</td><td>77.1</td></tr>
+                <tr><th scope="row">PokeVLA</th><td>0.5</td><td>—</td><td>84.7</td><td>46.1</td><td>84.8</td><td>94.6</td><td>82.6</td><td>89.8</td><td>77.2</td><td>80.0</td></tr>
+                <tr><th scope="row">ABot-M0</th><td>4</td><td>85†</td><td>60.4</td><td>67.9</td><td>86.4</td><td>96.2</td><td>91.6</td><td>86.4</td><td>82.6</td><td>80.5</td></tr>
+                <tr><th scope="row">π<sub>0.5</sub></th><td>3.5</td><td>220</td><td>78.4</td><td>73.6</td><td>80.8</td><td>96.2</td><td>94.1</td><td>89.0</td><td>84.5</td><td>84.4</td></tr>
+                <tr><th scope="row">ACoT-VLA</th><td>3.8</td><td>112</td><td>72.6</td><td>82.6</td><td>87.5</td><td>97.7</td><td><strong>96.5</strong></td><td>87.8</td><td>88.1</td><td>86.6</td></tr>
+                <tr><th scope="row">VLA-JEPA</th><td>2</td><td>49†</td><td>63.3</td><td>67.1</td><td>85.4</td><td>95.6</td><td>93.6</td><td>66.3</td><td>85.1</td><td>79.5</td></tr>
+                <tr><th scope="row">Fast-WAM</th><td>6</td><td>486</td><td>16.4</td><td>44.5</td><td>68.9</td><td>78.2</td><td>53.7</td><td>37.7</td><td>60.7</td><td>51.5</td></tr>
+                <tr><th scope="row">OpenWAM-α</th><td>6</td><td>170</td><td>33.8</td><td>76.1</td><td>88.0</td><td>97.0</td><td>87.1</td><td>39.8</td><td>77.5</td><td>69.2</td></tr>
+                <tr><th scope="row">Cosmos Policy</th><td>2.1</td><td>1413</td><td>75.8</td><td>63.3</td><td>81.7</td><td>96.5</td><td>88.9</td><td>92.7</td><td>82.2</td><td>82.2</td></tr>
+                <tr><th scope="row">ImageWAM</th><td>4</td><td>184†</td><td>80.8</td><td>50.3</td><td>91.4</td><td><strong>98.1</strong></td><td>85.5</td><td>93.8</td><td>80.5</td><td>83.1</td></tr>
+                <tr><th scope="row">ABot-M0.5</th><td>5</td><td>—</td><td>70.5</td><td><strong>87.4</strong></td><td>88.6</td><td>94.0</td><td>89.7</td><td>75.5</td><td>85.2</td><td>83.4</td></tr>
+                <tr><th scope="row">JEPA-WAM</th><td>0.5</td><td>76†</td><td>79.2</td><td>59.2</td><td>68.2</td><td>93.3</td><td>94.6</td><td>83.6</td><td>76.1</td><td>79.2</td></tr>
+                <tr><th scope="row">Being-H0.7</th><td>3</td><td>—</td><td>82.0</td><td>59.0</td><td>82.8</td><td>97.8</td><td>90.0</td><td>93.5</td><td><strong>88.5</strong></td><td>82.1</td></tr>
+                <tr><th scope="row">π<sub>0.5</sub> + JEPA objective</th><td>3</td><td>78†</td><td>66.0</td><td>82.0</td><td>86.5</td><td>96.8</td><td>96.0</td><td>88.3</td><td>88.3</td><td>86.3</td></tr>
+                <tr class="ours"><th scope="row">CoLa-WAM-B (ours)</th><td>0.5</td><td>16.5†</td><td><strong>97.9</strong></td><td>61.9</td><td><strong>96.5</strong></td><td>96.3</td><td>82.2</td><td><strong>98.5</strong></td><td>78.6</td><td><strong>87.4</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div id="libero" class="benchmark">
+          <p>CoLa-WAM-B achieves <strong>98.8% success</strong> on LIBERO across 40 tasks and 50 episodes per task. The policy executes the first eight actions of each 16-step prediction before replanning.</p>
+          <div class="table-container" tabindex="0" role="region" aria-label="LIBERO success rates">
+            <table class="table libero" aria-label="LIBERO success rates">
+              <thead><tr><th scope="col">Method</th><th scope="col">Params<br>(B)</th><th scope="col">Latency<br>(ms)</th><th scope="col">Spatial</th><th scope="col">Object</th><th scope="col">Goal</th><th scope="col">Long</th><th scope="col">Avg.</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">ResVLA</th><td>2</td><td>62†</td><td>96.0</td><td><strong>100.0</strong></td><td>97.4</td><td>92.8</td><td>96.6</td></tr>
+                <tr><th scope="row">OpenVLA-OFT</th><td>7</td><td>99†</td><td>97.6</td><td>98.4</td><td>97.9</td><td>94.5</td><td>97.1</td></tr>
+                <tr><th scope="row">π<sub>0</sub></th><td>3.5</td><td>220</td><td>98.0</td><td>96.8</td><td>94.4</td><td>88.4</td><td>94.4</td></tr>
+                <tr><th scope="row">π<sub>0.5</sub></th><td>3.5</td><td>220</td><td>98.8</td><td>98.2</td><td>98.0</td><td>92.4</td><td>96.9</td></tr>
+                <tr><th scope="row">GR00T-N1.6</th><td>3.3</td><td>259</td><td>97.7</td><td>98.5</td><td>97.5</td><td>94.4</td><td>97.0</td></tr>
+                <tr><th scope="row">F1</th><td>4</td><td>399</td><td>98.2</td><td>97.8</td><td>95.4</td><td>91.3</td><td>95.7</td></tr>
+                <tr><th scope="row">Motus</th><td>8</td><td>3231</td><td>96.8</td><td>99.8</td><td>96.6</td><td>97.6</td><td>97.7</td></tr>
+                <tr><th scope="row">Cosmos Policy</th><td>2.1</td><td>1413</td><td>98.1</td><td><strong>100.0</strong></td><td>98.2</td><td>97.6</td><td>98.5</td></tr>
+                <tr><th scope="row">LingBot-VA</th><td>5.5</td><td>4482</td><td>98.5</td><td>99.6</td><td>97.2</td><td><strong>98.5</strong></td><td>98.5</td></tr>
+                <tr><th scope="row">Fast-WAM</th><td>6</td><td>486</td><td>98.2</td><td><strong>100.0</strong></td><td>97.0</td><td>95.2</td><td>97.6</td></tr>
+                <tr><th scope="row">JEPA-WAM</th><td>0.5</td><td>76†</td><td>95.6</td><td>99.4</td><td>97.2</td><td>94.6</td><td>96.7</td></tr>
+                <tr><th scope="row">LiLa-WAM</th><td>0.5</td><td>85</td><td>98.0</td><td>98.8</td><td>97.2</td><td>94.2</td><td>97.1</td></tr>
+                <tr><th scope="row">π<sub>0.5</sub> + JEPA objective</th><td>3</td><td>78†</td><td>99.0</td><td>98.0</td><td>97.6</td><td>96.4</td><td>97.8</td></tr>
+                <tr><th scope="row">LaWAM</th><td>2.3</td><td>187</td><td><strong>99.4</strong></td><td>99.6</td><td>98.4</td><td>97.0</td><td>98.6</td></tr>
+                <tr class="ours"><th scope="row">CoLa-WAM-B (ours)</th><td>0.5</td><td>16.5†</td><td><strong>99.4</strong></td><td><strong>100.0</strong></td><td><strong>98.8</strong></td><td>97.0</td><td><strong>98.8</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="notes">Success rates are percentages. Bold values mark the best rate in each column. † indicates latency measured on an RTX 4090 D in our experiments. A dash indicates an unreported value.</p>
+
+        <h3 class="title is-4" id="robot">Real-World Results</h3>
+        <p>Each method trains on the same 150 demonstrations and starts from the same 20 initial states per task. CoLa-WAM succeeds in <strong>46 of 60 trials</strong>. Pouring water is the hardest task for all three methods.</p>
+        <div class="table-container" tabindex="0" role="region" aria-label="Real-world success rates and counts">
+            <table class="table robot" aria-label="Real-world success rates and counts">
+              <thead><tr><th scope="col">Method</th><th scope="col">Stack bowls</th><th scope="col">Pour water</th><th scope="col">Clean table</th><th scope="col">Total</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">π<sub>0.5</sub></th><td>60% <span>(12/20)</span></td><td>40% <span>(8/20)</span></td><td>80% <span>(16/20)</span></td><td>60% <span>(36/60)</span></td></tr>
+                <tr><th scope="row">Fast-WAM</th><td>45% <span>(9/20)</span></td><td>30% <span>(6/20)</span></td><td>70% <span>(14/20)</span></td><td>48.3% <span>(29/60)</span></td></tr>
+                <tr class="ours"><th scope="row">CoLa-WAM</th><td>80% <span>(16/20)</span></td><td>60% <span>(12/20)</span></td><td>90% <span>(18/20)</span></td><td>76.7% <span>(46/60)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+        <h3 class="title is-4" id="latency">Inference Speed</h3>
+        <p>With one denoising step, the compiled base model generates an action chunk in <strong>16.5 ms</strong>, or about 60 chunks per second. The robot’s control rate also depends on sensing, communication and execution.</p>
+        <div class="table-container" tabindex="0" role="region" aria-label="Inference latency by model size and denoising steps">
+            <table class="table latency" aria-label="Inference latency by model size and denoising steps">
+              <thead><tr><th scope="col" rowspan="2">Model</th><th scope="col" rowspan="2">Params<br>(B)</th><th colspan="2" scope="colgroup">1 step</th><th colspan="2" scope="colgroup">10 steps</th></tr><tr><th scope="col">Eager</th><th scope="col">Compiled</th><th scope="col">Eager</th><th scope="col">Compiled</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">CoLa-WAM-S</th><td>0.30</td><td><strong>28.2</strong></td><td><strong>15.5</strong></td><td><strong>53.9</strong></td><td><strong>23.7</strong></td></tr>
+                <tr><th scope="row">CoLa-WAM-B</th><td>0.47</td><td>29.0</td><td>16.5</td><td>56.2</td><td>25.2</td></tr>
+                <tr><th scope="row">CoLa-WAM-L</th><td>1.01</td><td>39.3</td><td>22.7</td><td>84.7</td><td>42.2</td></tr>
+              </tbody>
+            </table>
+          </div>
+        <p class="notes">Parameter counts include the trainable policy and both frozen visual encoders (172.3M parameters combined). We exclude the frozen instruction encoder because its embeddings are cached.</p>
+        <p class="notes">We measured latency in milliseconds per chunk on one RTX 4090 D after warm-up, with a batch size of one. Timing starts with images and state in CPU memory and ends when actions return to CPU memory. We timed ten denoising steps in a separate run using the same protocol.</p>
+      </div>
+    </section>
+
+    <section class="section" id="conclusion">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3">Conclusion</h2>
+        <div class="content has-text-justified">
+          <p>We presented CoLa-WAM, a world action model that operates in a compact, task-aware latent space. CoLa-WAM extracts object-centric features with DINOv3 and geometric features with Depth Anything 3. It then compresses these dense features into a small set of latents. The compression keeps the cues relevant to the instruction and robot state, retains coarse scene context, and fuses historical observations. A Mixture-of-Transformers jointly predicts future latents and action chunks from these latents.</p>
+          <p>CoLa-WAM-B achieves 98.8% success on LIBERO and 87.4% on LIBERO-Plus. On a real robot, CoLa-WAM outperforms π<sub>0.5</sub> and Fast-WAM on all three tasks. With one denoising step, the compiled base model generates about 60 action chunks per second on a single RTX 4090 D without post-training distillation or quantization.</p>
+          <p><strong>Limitations.</strong> CoLa-WAM has not yet been pretrained on large-scale data across different embodiments. As a result, a single model cannot yet generalize across multiple embodiments. In addition, CoLa-WAM cannot yet reliably model fine-grained deformable objects. We will explore cross-embodiment pretraining and fine-grained deformable object modeling in future work.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="container has-text-centered"><a href="#home">CoLa-WAM &nbsp;·&nbsp; Back to top ↑</a></div>
+  </footer>
+  <dialog aria-labelledby="viewer-title" id="viewer">
+    <div class="viewer-head">
+      <h2 id="viewer-title" class="title is-5" aria-live="polite"></h2>
+      <button type="button" class="delete is-large" aria-label="Close" autofocus></button>
+    </div>
+    <div class="viewer-body"></div>
+    <nav aria-label="Choose a trial" id="trials" hidden>
+      <button class="previous" type="button" aria-label="Previous trial">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>
+      </button>
+      <div class="trial-strip"></div>
+      <button class="next" type="button" aria-label="Next trial">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+      </button>
+    </nav>
+  </dialog>
+</body>
+</html>
