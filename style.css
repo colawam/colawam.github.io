@@ -12,6 +12,8 @@ body {font-family:"Noto Sans",sans-serif}
 header .title.publication-title {margin-bottom:22px}
 .publication-authors {font-size:clamp(16px,1.97vw,20px);font-weight:600;line-height:1.52;color:#303237;text-wrap:balance}
 .author {display:inline-block;white-space:nowrap;margin-inline:.06em}
+.author a {color:#126fa8}
+.author a:hover,.author a:focus-visible {text-decoration:underline;text-underline-offset:.15em}
 .publication-affiliations {font-size:clamp(15px,1.72vw,17px);line-height:1.52;margin-top:9px;color:#474a50}
 .affiliation-row {display:flex;flex-wrap:wrap;justify-content:center;column-gap:1.6em}
 .affiliation-row span {text-wrap:balance}
@@ -31,6 +33,12 @@ header .title.publication-title {margin-bottom:22px}
 header.hero .hero-body {padding-bottom:16px}
 .column.publication-links {display:flex;justify-content:center;align-items:center;gap:8px;padding:17px 0}
 .publication-links .button {background:#626262;border-color:transparent;color:white;font-family:inherit}
+.publication-links .button[disabled] {background:#626262;border-color:transparent;opacity:1;cursor:default}
+.publication-links small {font-size:.78em}
+@media(max-width:440px){
+  .publication-links .button {flex:1 1 0;max-width:146px;height:auto;line-height:1.18;padding-block:8px}
+  .publication-links small {display:block;margin-top:2px}
+}
 .publication-links a.button:hover {background:#444}
 .publication-links svg {width:1em;height:1em;fill:currentColor}
 .teaser .hero-body {padding-top:0}
