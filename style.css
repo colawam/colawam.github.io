@@ -35,10 +35,6 @@ header.hero .hero-body {padding-bottom:16px}
 .publication-links .button {background:#626262;border-color:transparent;color:white;font-family:inherit}
 .publication-links .button[disabled] {background:#626262;border-color:transparent;opacity:1;cursor:default}
 .publication-links small {font-size:.78em}
-@media(max-width:440px){
-  .publication-links .button {flex:1 1 0;max-width:146px;height:auto;line-height:1.18;padding-block:8px}
-  .publication-links small {display:block;margin-top:2px}
-}
 .publication-links a.button:hover {background:#444}
 .publication-links svg {width:1em;height:1em;fill:currentColor}
 .teaser .hero-body {padding-top:0}
